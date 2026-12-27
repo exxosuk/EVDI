@@ -10,10 +10,10 @@ EVDI is a single program for the AUTO folder which replaces the screen drawing p
 
 | File | For |
 |---|---|
-| bin/EVDI.PRG | ST, STE and Mega STE, 68000 to 68030 |
-| bin/EVDIFALC.PRG | Falcon with TOS 4.0x, 2 colours up to true colour. Please read [FALCON.md](FALCON.md) first |
+| [EVDI.PRG](bin/EVDI.PRG?raw=true) | ST, STE and Mega STE, 68000 to 68030 |
+| [EVDIFALC.PRG](bin/EVDIFALC.PRG?raw=true) | Falcon with TOS 4.0x, 2 colours up to true colour. Please read [FALCON.md](FALCON.md) first |
 
-The TOS versions I have tested them with, in the emulator, are 1.04, 1.62, 2.06, 4.00, 4.02 and 4.04. Both of them are also in download/EVDI_0.20_TEST.zip together with the read me files.
+The TOS versions I have tested them with, in the emulator, are 1.04, 1.62, 2.06, 4.00, 4.02 and 4.04. Both of them together with the read me files: [EVDI_0.20_TEST.zip](download/EVDI_0.20_TEST.zip?raw=true)
 
 1. Copy it into the AUTO folder of the drive you boot from.
 2. Reset.
