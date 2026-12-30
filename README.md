@@ -2,7 +2,7 @@
 
 EVDI is a single program for the AUTO folder which replaces the screen drawing part of TOS (the VDI) with much faster code. It is the same idea as NVDI. It works on a plain 68000 and on the 68030, with or without a blitter, in all 3 ST resolutions. There is a second program for the Falcon.
 
-**This is a test version.** The first one has run on my real ST and 0.14 on my STE536 (an STE with a 68030). Everything since then, and all of the Falcon version, has only been tested in an emulator so far. That is where you come in.
+**This is a test version.** The first one has run on my real ST, and 0.20 on my STE536 (an STE with a 68030) and on a real Falcon, both with its own 68030 and with a CT63. The rest has only been tested in an emulator so far. That is where you come in.
 
 **Use it at your own risk.** It works here, but it may not work for others. There is no warranty of any kind.
 
@@ -24,7 +24,7 @@ It will not load next to NVDI or fVDI, on a TT, with a graphics card or an overs
 
 ## How fast is it?
 
-NVDI 5.03 against EVDI on the same machine, with GemBench 6. The figures are its average for the ten display tests, where 100% is a standard 8MHz STE with TOS 2.06. **All of them are from an emulator, for all three**, which is why I am after figures from real machines.
+NVDI 5.03 against EVDI on the same machine, with GemBench 6. The figures are its average for the ten display tests, where 100% is a standard 8MHz STE with TOS 2.06. **All of them are from an emulator, for all three**, which is why I am after figures from real machines. The first ones from a real Falcon are in [FALCON.md](FALCON.md#on-a-real-falcon): EVDI is 55% faster than NVDI there with the 68030, and 67% faster with a CT63.
 
 <!-- table -->
 
@@ -58,7 +58,7 @@ Every test in seconds is in [BENCHMARKS.md](BENCHMARKS.md). In the pictures the 
 
 ### How far can the emulator be trusted?
 
-EVDI 0.14 on my real STE536 took the same time as in the emulator in all ten display tests, to within 3%. NVDI gets 237% on my real ST and 242% in the emulator. The emulated Falcon is set up to match the real one whose results come with GemBench: TOS by itself gets 161% there and 159% on the real one, with 4 colours. So the figures should not be far off, but nothing beats a real machine.
+EVDI 0.14 on my real STE536 took the same time as in the emulator in all ten display tests, to within 3%. NVDI gets 237% on my real ST and 242% in the emulator. The emulated Falcon is set up to match the real one whose results come with GemBench: TOS by itself gets 161% there and 159% on the real one, with 4 colours. On a real Falcon EVDI then got 672% and NVDI 434%, where the emulator said 778% and 474% (with NVDI as it comes, without the blitter). So the emulator is a bit too kind to both, but nothing beats a real machine.
 
 ## What I need from testers
 
