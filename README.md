@@ -2,7 +2,7 @@
 
 EVDI is a single program for the AUTO folder which replaces the screen drawing part of TOS (the VDI) with much faster code. It is the same idea as NVDI. It works on a plain 68000 and on the 68030, with or without a blitter, in all 3 ST resolutions. There is a second program for the Falcon.
 
-**This is a test version.** The first one has run on my real ST, 0.22 on my STE536 (an STE with a 68030), and 0.20 on a real Falcon, both with its own 68030 and with a CT63. The rest has only been tested in an emulator so far. That is where you come in.
+**This is a test version.** The first one has run on my real ST, 0.22 on my STE536 (an STE with a 68030), 0.20 on a real Falcon with its own 68030, and 0.22 on one with a CT63. The rest has only been tested in an emulator so far. That is where you come in.
 
 **Use it at your own risk.** It works here, but it may not work for others. There is no warranty of any kind.
 

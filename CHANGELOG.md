@@ -4,7 +4,7 @@ EVDI started out as the VDI of the MagiC operating system, (C) 1990-98 Sven & Wi
 
 ## 0.22 - 1 January 2027
 
-- Falcon with a 68040 or 68060 (CT60, CT63) and fast RAM: scrolling works in a different way, which should be quicker. It was the one test where NVDI was still ahead on a real CT63. I can't measure it here, so results from a real one are very welcome.
+- Falcon with a 68040 or 68060 (CT60, CT63) and fast RAM: scrolling works in a different way, which should be quicker. It was the one test where NVDI was still ahead on a real CT63. Measured on a real one since then, by coonsgm on the forum: VDI Scroll in GemBench 6 takes 1.165 seconds, with 0.20 it was 1.925 and with NVDI 1.475.
 - Falcon with a 68060: a few instructions which that processor does not have itself are not used any more.
 - EVDI has to come before MINT.PRG in the AUTO folder. If it does not, it now says so on the screen, and the read me files say it as well.
 
