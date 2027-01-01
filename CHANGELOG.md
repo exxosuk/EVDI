@@ -2,6 +2,14 @@
 
 EVDI started out as the VDI of the MagiC operating system, (C) 1990-98 Sven & Wilfried Behne. It has been changed by EXXOS since 24 December 2026. The first line of each file says whether it is new or changed.
 
+## 0.22 - 1 January 2027
+
+- Falcon with a 68040 or 68060 (CT60, CT63) and fast RAM: scrolling works in a different way, which should be quicker. It was the one test where NVDI was still ahead on a real CT63. I can't measure it here, so results from a real one are very welcome.
+- Falcon with a 68060: a few instructions which that processor does not have itself are not used any more.
+- EVDI has to come before MINT.PRG in the AUTO folder. If it does not, it now says so on the screen, and the read me files say it as well.
+
+Nothing else has changed, so on an ST, STE, ST536, STE536 or a Falcon with its own 68030 it is as fast as 0.20. Version 0.21 was not published, its changes are in here.
+
 ## 0.20 - 27 December 2026
 
 The first public version.

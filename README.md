@@ -2,7 +2,7 @@
 
 EVDI is a single program for the AUTO folder which replaces the screen drawing part of TOS (the VDI) with much faster code. It is the same idea as NVDI. It works on a plain 68000 and on the 68030, with or without a blitter, in all 3 ST resolutions. There is a second program for the Falcon.
 
-**This is a test version.** The first one has run on my real ST, and 0.20 on my STE536 (an STE with a 68030) and on a real Falcon, both with its own 68030 and with a CT63. The rest has only been tested in an emulator so far. That is where you come in.
+**This is a test version.** The first one has run on my real ST, 0.22 on my STE536 (an STE with a 68030), and 0.20 on a real Falcon, both with its own 68030 and with a CT63. The rest has only been tested in an emulator so far. That is where you come in.
 
 **Use it at your own risk.** It works here, but it may not work for others. There is no warranty of any kind.
 
@@ -13,14 +13,14 @@ EVDI is a single program for the AUTO folder which replaces the screen drawing p
 | [EVDI.PRG](bin/EVDI.PRG?raw=true) | ST, STE and Mega STE, 68000 to 68030 |
 | [EVDIFALC.PRG](bin/EVDIFALC.PRG?raw=true) | Falcon with TOS 4.0x, 2 colours up to true colour. Please read [FALCON.md](FALCON.md) first |
 
-The TOS versions I have tested them with, in the emulator, are 1.04, 1.62, 2.06, 4.00, 4.02 and 4.04. Both of them together with the read me files: [EVDI_0.20_TEST.zip](download/EVDI_0.20_TEST.zip?raw=true)
+The TOS versions I have tested them with, in the emulator, are 1.04, 1.62, 2.06, 4.00, 4.02 and 4.04. Both of them together with the read me files: [EVDI_0.22_TEST.zip](download/EVDI_0.22_TEST.zip?raw=true)
 
 1. Copy it into the AUTO folder of the drive you boot from.
 2. Reset.
 
 To get rid of it again, delete or rename it and reset. It does not change anything on your disks. If the machine will not start with it: with TOS 2.05 or later (the Falcon as well) hold down Control while it starts, then nothing in the AUTO folder is run. With an older TOS start from a floppy.
 
-It will not load next to NVDI or fVDI, on a TT, with a graphics card or an overscan screen, or under MiNT or MagiC. It says so and leaves everything as it was.
+It will not load next to NVDI or fVDI, on a TT, with a graphics card or an overscan screen, or under MagiC. It says so and leaves everything as it was. With MiNT it has to come before MINT.PRG in the AUTO folder. A file that was just copied is usually the last one in there, so use an AUTO folder sorter, or take MINT.PRG out and copy it back in.
 
 ## How fast is it?
 
@@ -66,7 +66,7 @@ EVDI 0.14 on my real STE536 took the same time as in the emulator in all ten dis
 - A photo of GemBench 6 with and without EVDI. If you have a blitter, with it on and off.
 - Anything that looks wrong on the screen: which program, which resolution, and a photo.
 
-Please post it in the EVDI thread on the forum: https://www.exxosforum.co.uk/forum/viewtopic.php?t=8844
+Please post it in the EVDI thread on the forum: https://www.exxosforum.co.uk/forum/viewtopic.php?t=8860
 
 If you find EVDI useful, please make a donation via exxosforum.co.uk.
 

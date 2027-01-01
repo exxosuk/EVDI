@@ -1,6 +1,6 @@
 # EVDI 0.20 against NVDI 5.03 and TOS: GemBench 6
 
-All of these are from an emulator, for all three. Times are seconds, so less is better. The average is GemBench's own for the ten display tests: 100% is a standard 8MHz STE with TOS 2.06 in 640x200 with 4 colours.
+All of these are from an emulator, for all three. They were made with 0.20, and nothing that matters for these machines has changed since. Times are seconds, so less is better. The average is GemBench's own for the ten display tests: 100% is a standard 8MHz STE with TOS 2.06 in 640x200 with 4 colours.
 
 The last line of each table says how many times as fast as NVDI EVDI is.
 

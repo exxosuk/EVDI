@@ -243,6 +243,9 @@ tos_con_state:    dc.l     0
 old_rawout:       dc.l     0
 new_rawout:       jmp      vdi_rawout
                   include  "con.s"
+                  IFD      FALCON
+                  include  "row060.s"
+                  ENDC
 resident_end:
                   IFD      DIAG
                   include  "diag.s"
@@ -372,6 +375,13 @@ ins_look:
                   jsr      init_030               ;text030.s (blit68 stays 0)
                   IFD      FALCON
                   jsr      init_f3                ;fill030.s
+                  move.l   #tt_stack,d0           ;a 68040 or 68060 with fast RAM scrolls its own way (row060.s)
+                  cmp.l    (phystop).w,d0
+                  bcs.s    ins_video
+                  cmpi.w   #40,nvdi_cookie_CPU+2
+                  bcs.s    ins_video
+                  move.w   #1,row_scroll
+ins_video:        jsr      no_movep               ;(row060.s; a 68060 only)
                   cmpi.w   #FALCON_VIDEO,nvdi_cookie_VDO
                   bne.s    ins_scroll
                   move.l   #tt_stack,d0           ;no fast RAM, so the processor is not a quick one either
@@ -386,6 +396,12 @@ ins_rec:
                   and.w    blitter,d0
                   jsr      rec_setup              ;aes68.s: sets blit68
 ins_blit68:
+                  IFD      FALCON
+                  tst.w    row_scroll
+                  bne.s    ins_rows
+                  sub.l    #RWL_SIZE,d6           ;nobody else needs rwl_lines
+ins_rows:
+                  ENDC
                   jsr      init_string            ;input.s
                   jsr      con_setup              ;con.s: strings on the console
 
@@ -403,6 +419,8 @@ ins_blit68:
                   andi.b   #$fc,d0
                   move.l   d0,tt_switch+2
                   IFD      FALCON
+                  tst.w    row_scroll             ;(rwl_lines is behind them)
+                  bne.s    ins_eff
                   cmpi.l   #$200000,(phystop).w   ;less than 2MB: the letters with effects are not worth 66K of them
                   bcc.s    ins_eff
                   sub.l    #GLYPHS_EFF,d6
@@ -654,7 +672,9 @@ msg_screen:       dc.b     'Only for the ST',39,'s own screen sizes, not',13,10
 msg_twice:        dc.b     'EVDI is already there.',13,10,0
 msg_other:        dc.b     'Another VDI is already there',13,10
                   dc.b     '(NVDI or fVDI).',13,10,0
-msg_multi:        dc.b     'Not for MiNT or MagiC yet.',13,10,0
+msg_multi:        dc.b     'MiNT or MagiC is already running.',13,10
+                  dc.b     'For MiNT: put EVDI before MINT.PRG',13,10
+                  dc.b     'in the AUTO folder.',13,10,0
                   AL16                        ;(the end of the program text)
 
 prg_start         EQU      vdi_program
@@ -681,7 +701,8 @@ glyphs_eff:       ds.b     GLYPHS_EFF             ;68020 and up with fast RAM
 tt_stack:         ds.b     TT_STACK               ;vdi_trap_tt
 tt_stack_top:
                   IFD      FALCON
-glyphs_eff:       ds.b     GLYPHS_EFF             ;the last one here: only kept with 2MB or more
+glyphs_eff:       ds.b     GLYPHS_EFF             ;only kept with 2MB or more
+rwl_lines:        ds.b     RWL_SIZE               ;the last one here: only kept for a 68040 or 68060 with fast RAM (row060.s)
                   ENDC
 
                   DATA

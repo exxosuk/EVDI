@@ -2401,7 +2401,7 @@ cptb_byte:
 	addq.w   #1,d2
 cptb_byte_loop:
 	moveq.l  #0,d0
-	movep.w  0(a0),d0
+mp060_a:	movep.w  0(a0),d0                        ; (other instructions for a 68060: row060.s)
 	clr.b    d0
 	lsl.l    d2,d0
 	or.l     d0,(a1)
@@ -2526,7 +2526,7 @@ grow_db_bloop:
 grow_db_read:
 	subq.w   #8,d7
 	moveq.l  #0,d1                            ; source word
-	movep.w  0(a4),d0
+mp060_b:	movep.w  0(a4),d0                        ; (other instructions for a 68060: row060.s)
 	addq.l   #1,a4
 	move.b   (a4),d0
 	lsr.w    d2,d0

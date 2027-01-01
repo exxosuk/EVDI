@@ -1,12 +1,13 @@
 # EVDI on the Falcon: EVDIFALC.PRG
 
-State on 30 December 2026: works in the emulator with TOS 4.04, and version 0.20 has now run on a real Falcon as well, both with its own 68030 and with a CT63 (68060 at 95MHz). The results are further down.
+State on 1 January 2027: works in the emulator with TOS 4.04, and version 0.20 has now run on a real Falcon as well, both with its own 68030 and with a CT63 (68060 at 95MHz). The results are further down.
 
 - It goes into the AUTO folder like EVDI.PRG. Only use one of the two.
 - All video modes of TOS 4.0x: RGB and VGA, 320 and 640 wide, overscan, interlace and double lines, 2, 4, 16 and 256 colours and true colour.
 - It takes about 465K of memory, 400K if the machine has less than 2MB.
 - No FPU is needed. Fast RAM is used if there is any.
-- It stays out on a graphics card, behind a resolution extender that has changed the size of the screen, next to NVDI or fVDI, and under MiNT or MagiC. It says so.
+- It stays out on a graphics card, behind a resolution extender that has changed the size of the screen, next to NVDI or fVDI, and under MagiC. It says so.
+- With MiNT it has to come before MINT.PRG in the AUTO folder, or it will not load.
 
 ## Speed
 
@@ -40,7 +41,7 @@ These are from coonsgm on the forum, 30 December 2026, with EVDI 0.20 and NVDI 5
 | **CT63 at 95MHz, EVDI 0.20** | 0.790 | 0.065 | 0.090 | 0.090 | 0.335 | 2.055 | 0.415 | 1.925 | 0.385 | 0.260 | **3955%** |
 | EVDI / NVDI | 1.27 | 1.31 | 3.17 | 2.44 | 1.49 | 1.00 | 1.13 | 0.77 | 8.77 | 1.15 | 1.67 |
 
-So EVDI is 55% faster than NVDI with the 68030 and 67% faster with the CT63. NVDI was still ahead in two of the tests: VDI Enquire with the 68030, by a little, and VDI Scroll with the CT63. I am looking into the scrolling.
+So EVDI is 55% faster than NVDI with the 68030 and 67% faster with the CT63. NVDI was still ahead in two of the tests: VDI Enquire with the 68030, by a little, and VDI Scroll with the CT63. 0.22 scrolls in a different way with a 68040 or 68060 because of that. How much it helps I can only tell with figures from a real one.
 
 The averages in the table are on the same scale as above, where 100% is a standard STE. The percentages in the photos are lower because GemBench was comparing with a stock Falcon there. The real 68030 Falcon is a bit slower than the emulator, which had 778% for EVDI and 474% for NVDI.
 

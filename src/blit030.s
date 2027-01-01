@@ -1154,6 +1154,10 @@ cpp_set:                                          ; which memory?
 	beq      cps_try
 	ELSE
 	bne.s    cpp_st
+	tst.w    row_scroll                       ; a 68040 or 68060 with fast RAM: row060.s
+	beq.s    cpp_no_rows
+	jmp      rwl_try
+cpp_no_rows:
 	cmpi.w   #3,d2                            ; (not made for eight planes)
 	beq.s    cpp_st
 	tst.w    plain_scroll                     ; (it takes the processor of a stock Falcon longer to compare than to write)
@@ -1639,7 +1643,7 @@ CP_LINE	EQU      640                      ; bytes of a line that can be put asid
 	AL16
 	IFD      FALCON
 plain_scroll:	ds.w     1                        ; 1: a Falcon without fast RAM (evdi.s)
-	ds.w     1
+row_scroll:	ds.w     1                        ; 1: a 68040 or 68060, and EVDI is in fast RAM (evdi.s)
 	AL16
 	ENDC
 cp_line:	ds.b     CP_LINE
